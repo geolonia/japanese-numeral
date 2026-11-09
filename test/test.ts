@@ -107,6 +107,22 @@ describe('Tests for japaneseNumeral.', () => {
   it('`１２３` should be converted to `123`', () => {
     assert.deepEqual(kanji2number('１２３'), 123)
   })
+
+  it('should keep throwing TypeError for a lone unit or line terminators', () => {
+    assert.throws(() => kanji2number('万'), TypeError)
+    assert.throws(() => kanji2number('一\n万'), TypeError)
+    assert.throws(() => kanji2number('一万\r'), TypeError)
+    assert.throws(() => kanji2number('一\u2028二'), TypeError)
+  })
+
+  it('should run in linear time on long input without large units (ReDoS)', () => {
+    // The former regex-based parser took about 20 seconds on this input
+    for (const input of ['十'.repeat(50000), '一'.repeat(25000) + 'あ'.repeat(25000), '0'.repeat(10000) + '一']) {
+      const start = performance.now()
+      assert.throws(() => kanji2number(input), TypeError)
+      assert.ok(performance.now() - start < 500)
+    }
+  })
 });
 
 // https://github.com/geolonia/normalize-japanese-addresses/issues/94

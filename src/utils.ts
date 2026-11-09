@@ -23,11 +23,11 @@ export function splitLargeNumber(japanese: string) {
   let kanji = japanese
   const numbers:NumHash = {}
   for (const key in largeNumbers) {
-    const reg = new RegExp(`(.+)${key}`)
-    const match = kanji.match(reg)
-    if (match) {
-      numbers[key] = kan2n(match[1])
-      kanji = kanji.replace(match[0], '')
+    // Not /(.+)key/: an unanchored regex is O(n^2) when key is absent (ReDoS)
+    const index = kanji.lastIndexOf(key)
+    if (index > 0) {
+      numbers[key] = kan2n(kanji.slice(0, index))
+      kanji = kanji.slice(index + key.length)
     } else {
       numbers[key] = 0
     }
@@ -55,21 +55,21 @@ export function kan2n(japanese: string) {
   let kanji = zen2han(japanese)
   let number = 0
   for (const key in smallNumbers) {
-    const reg = new RegExp(`(.*)${key}`)
-    const match = kanji.match(reg)
-    if (match) {
+    const index = kanji.lastIndexOf(key)
+    if (index >= 0) {
+      const prefix = kanji.slice(0, index)
       let n = 1
-      if (match[1]) {
-        if (match[1].match(/^[0-9]+$/)) {
-          n = Number(match[1])
+      if (prefix) {
+        if (prefix.match(/^[0-9]+$/)) {
+          n = Number(prefix)
         } else {
-          n = japaneseNumerics[match[1]]
+          n = japaneseNumerics[prefix]
         }
       }
 
       number = number + (n * smallNumbers[key])
 
-      kanji = kanji.replace(match[0], '')
+      kanji = kanji.slice(index + key.length)
     }
   }
 
