@@ -12,6 +12,11 @@ export function kanji2number(japanese: string) {
 
     return Number(japanese)
   } else {
+    // Keeps the TypeError the former `.`-based regexes produced for line terminators
+    if (/[\n\r\u2028\u2029]/.test(japanese)) {
+      throw new TypeError('The attribute of kanji2number() must be a Japanese numeral as integer.')
+    }
+
     let number = 0
     const numbers = splitLargeNumber(japanese)
 
