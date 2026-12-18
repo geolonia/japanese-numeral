@@ -17,12 +17,12 @@
     "url": "git+https://github.com/geolonia/japanese-numeral.git"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "author": "Geolonia Inc.",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^20.19.20",
+    "@types/node": "^22.20.8",
     "tsx": "^4.23.1",
     "typescript": "^5.9.3"
   }
