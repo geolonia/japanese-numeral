@@ -60,10 +60,12 @@ export function kan2n(japanese: string) {
       const prefix = kanji.slice(0, index)
       let n = 1
       if (prefix) {
-        if (prefix.match(/^[0-9]+$/)) {
-          n = Number(prefix)
+        // 飛ばした位の〇は無視する（例: 二千〇二十 => 2020）
+        const digit = prefix.replace(/^〇+/, '')
+        if (digit.match(/^[0-9]+$/)) {
+          n = Number(digit)
         } else {
-          n = japaneseNumerics[prefix]
+          n = japaneseNumerics[digit]
         }
       }
 

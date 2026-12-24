@@ -1,10 +1,15 @@
-import { normalize, splitLargeNumber, largeNumbers, n2kan } from './utils'
+import { normalize, splitLargeNumber, largeNumbers, smallNumbers, n2kan } from './utils'
 import japaneseNumerics from './japaneseNumerics'
+
+const units = Object.keys({ ...largeNumbers, ...smallNumbers })
 
 export function kanji2number(japanese: string) {
   japanese = normalize(japanese)
 
-  if (japanese.match('〇') || japanese.match(/^[〇一二三四五六七八九]+$/)) {
+  const hasUnit = units.some((unit) => japanese.includes(unit))
+
+  // 単位を含む場合（例: 二〇二〇億）は、〇があっても単位ごとに分割して変換する
+  if ((!hasUnit && japanese.match('〇')) || japanese.match(/^[〇一二三四五六七八九]+$/)) {
     for (const key in japaneseNumerics) {
       const reg = new RegExp(key, 'g')
       japanese = japanese.replace(reg, japaneseNumerics[key].toString())
