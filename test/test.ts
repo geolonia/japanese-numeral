@@ -27,6 +27,24 @@ describe('Tests for japaneseNumeral.', () => {
     assert.deepEqual(kanji2number('壱仟佰拾壱兆壱仟佰拾壱億壱仟佰拾壱萬壱仟佰拾壱'), 1111111111111111)
   });
 
+  it('〇 should be parsed together with units.', () => {
+    assert.deepEqual(kanji2number('二〇二〇億'), 202000000000)
+    assert.deepEqual(kanji2number('一〇〇万'), 1000000)
+    assert.deepEqual(kanji2number('一億二〇〇〇万'), 120000000)
+    assert.deepEqual(kanji2number('一京二〇〇〇兆'), 12000000000000000)
+    assert.deepEqual(kanji2number('一万〇一'), 10001)
+    assert.deepEqual(kanji2number('壱百零五'), 105)
+    assert.deepEqual(kanji2number('千二〇〇'), 1200)
+    assert.deepEqual(kanji2number('二千〇二十'), 2020)
+    assert.deepEqual(kanji2number('二千零二十'), 2020)
+    assert.deepEqual(kanji2number('一万〇〇二十'), 10020)
+  });
+
+  it('Numbers with 〇 found in a text should be parsed.', () => {
+    assert.deepEqual(findKanjiNumbers('わたしは二〇二〇億円もっています。').map(kanji2number), [202000000000])
+    assert.deepEqual(findKanjiNumbers('二千〇二十番地').map(kanji2number), [2020])
+  });
+
   it('Number should be converted to Japanese kanji', () => {
     assert.deepEqual(number2kanji(0), '〇')
     assert.deepEqual(number2kanji(1110), '千百十')
@@ -58,6 +76,10 @@ describe('Tests for japaneseNumeral.', () => {
     assert.throws(() => kanji2number('三五十'), TypeError)
     assert.throws(() => kanji2number('あ京'), TypeError)
     assert.throws(() => kanji2number('あ万'), TypeError)
+    assert.throws(() => kanji2number('三〇十'), TypeError)
+    assert.throws(() => kanji2number('〇あ万'), TypeError)
+    // 2010 or 2000: ambiguous, so it should not be guessed
+    assert.throws(() => kanji2number('二千〇十'), TypeError)
   });
 
   it('should find Japanese Kanji numbers.', () => {

@@ -27,6 +27,7 @@ console.log(kanji2number('千百十一兆千百十一億千百十一万千百十
 
 // 漢数字のゼロ `〇` を使用することも可能。
 console.log(kanji2number('二〇二〇')) // 2020
+console.log(kanji2number('二〇二〇億')) // 202000000000
 
 // 数字と漢数字が混ざった表記にも対応
 console.log(kanji2number('2億3千430万')) // 234300000
