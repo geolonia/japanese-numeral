@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  namespace: geolonia
+  name: japanese-numeral
+  description: 漢数字と数字を相互変換するライブラリ
+  annotations:
+    github.com/project-slug: geolonia/japanese-numeral
+  tags: ['library']
+spec:
+  type: 'library'
+  lifecycle: 'production'
+  owner: group:geolonia/address
+  # accessGrants:
+  #   - team: group:geolonia/team-name
+  #     permission: write  # read | triage | write | maintain | admin
